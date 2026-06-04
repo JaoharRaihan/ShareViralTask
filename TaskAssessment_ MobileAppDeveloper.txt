@@ -1,0 +1,194 @@
+﻿Task Assessment: Mobile App Developer 
+
+
+This assessment is designed to help us understand how you approach building a real-world React Native application. We're particularly interested in your architectural decisions, offline-first data handling, state management, code quality, testing approach, and overall engineering mindset.
+
+Suggested Time: 6–8 Hours
+Submission: Private GitHub Repository
+Deadline: Within 2 Days of Receiving the Assignment
+1. Product Goal
+Build a simple course browsing application where users can browse available courses, search and filter courses, view course details, and mark courses as enrolled.
+The application should use Supabase as the backend and continue to function reliably when internet connectivity is poor or unavailable.
+2. Mandatory Features
+Area
+	Requirement
+	Tested Skills
+	Backend Integration
+	Use Supabase as the backend for course data. Candidates must create a Supabase project/table and mention setup details in README.md.
+	Supabase, REST/SDK usage, data modeling
+	Offline First
+	Use SQLite, Realm, WatermelonDB, or another justified persistent storage solution. UI must read from local storage as the source of truth.
+	Offline-first architecture, sync logic
+	Architecture
+	Use scalable architecture such as MVVM, Clean Architecture, or feature-based architecture.
+	Separation of concerns, maintainability
+	State Management
+	Use Zustand, Redux Toolkit, TanStack Query, or another suitable approach.
+	State ownership, async data flow
+	Navigation
+	Implement two screens: Course List and Course Detail using React Navigation.
+	Navigation, route params
+	UI
+	Build a clean React Native UI with reusable components.
+	RN components, UX, responsiveness
+	TypeScript
+	Use TypeScript throughout the project.
+	Type safety, code quality
+	3. Advanced Requirements
+Course List Screen
+
+ Must Include:
+• Cached courses displayed instantly from local storage
+• Background sync with Supabase
+• Search by title, tags, or instructor name
+• Filter by premium/free and enrolled/not enrolled
+• Sort by rating, price, or duration
+• Pull-to-refresh
+• Offline indicator
+• Last synced time
+• Loading, empty, and error states
+
+Search, filtering, and sorting should be handled at the persisted data layer or repository layer rather than only in the UI.
+Course Detail Screen
+
+ Must Include:
+• Course details
+• Instructor details
+• Tags, rating, price, and duration
+• Premium/free status
+• Mark as Enrolled / Remove Enrollment action
+• Enrollment status persisted locally
+• Immediate updates to the Course List when enrollment changes
+
+Local user-specific fields such as is_enrolled must not be overwritten when Supabase data is refreshed..
+4. Supabase Data Requirement
+Create a Supabase table named courses with at least five course records.
+ Suggested schema:
+ create table courses (
+ course_id text primary key,
+ title text not null,
+  description_short text not null,
+ instructor_id text,
+ instructor_name text not null,
+ instructor_expertise_level text,
+ duration_weeks int not null,
+ price_usd numeric not null,
+ is_premium boolean not null,
+ tags text[] not null,
+ rating numeric not null,
+ last_updated timestamptz not null
+);
+
+
+Sample record:
+
+
+{
+  "course_id": "RN-001",
+  "title": "React Native App Development",
+  "description_short": "Build cross-platform mobile apps using React Native.",
+  "instructor_id": "INS-001",
+  "instructor_name": "Prof. Anika",
+  "instructor_expertise_level": "Senior Mobile Developer",
+  "duration_weeks": 8,
+  "price_usd": 49.99,
+  "is_premium": true,
+  "tags": ["React Native", "Navigation", "Mobile App"],
+  "rating": 4.8,
+  "last_updated": "2026-05-20T10:00:00Z"
+}
+
+
+ README.md should include:
+
+• Supabase project setup notes
+• Table schema
+• Public anon key setup through environment configuration
+• Any assumptions or Row Level Security policy details
+• Do not hardcode secrets directly in source code.
+5. Offline-First Behavior
+The application should follow this flow:
+
+1. Load courses from local storage first.
+2. Sync the latest data from Supabase in the background.
+3. Update local storage after a successful sync.
+4. Continue displaying cached data if network requests fail.
+5. Keep search, filtering, and enrollment functionality available offline.
+6. Preserve local enrollment status after Supabase refreshes.
+6. Performance Expectations
+We would like to see thoughtful React Native performance practices throughout the project.
+
+• Use FlatList or FlashList
+• Avoid unnecessary re-renders
+• Debounce search input
+• Avoid expensive filtering directly inside render methods
+• Keep components reusable and memoized where appropriate
+7. Error Handling
+Handle the following scenarios gracefully:
+
+• No internet connection
+• Supabase request failure
+• Empty response
+• Invalid response shape
+• No cached data available
+• Pull-to-refresh failure
+
+The app should never show a blank broken screen.
+8. Testing Requirements
+Include at least three meaningful tests. Examples include:
+
+• Repository or sync logic test
+• Data mapper test
+• Search/filter logic test
+• Enrollment update logic test
+• Component test for a course list item
+9. README Requirements
+README.md must include:
+
+• Setup instructions
+• Supabase setup details
+• Table schema
+• Tech stack used
+• Architecture explanation
+• Offline-first strategy
+• State management decision
+• Testing instructions
+• Known limitations
+10. Evaluation Criteria
+Criteria
+	Weight
+	Architecture & scalability
+	High
+	Supabase integration
+	High
+	Offline-first implementation
+	High
+	Data flow & state management
+	High
+	Persistence, search, filter, and sorting
+	High
+	React Native performance
+	Medium
+	Error handling
+	Medium
+	Testing
+	Medium
+	UI/UX quality
+	Medium
+	Documentation
+	Low
+	
+
+11. Bonus Points
+Bonus points consideration for:
+
+• Supabase Auth integration
+• Deep linking to Course Detail
+• Optimistic enrollment updates
+• Dark mode
+• Skeleton loading
+• Environment-based API configuration
+• CI workflow for linting and testing
+• APK or screen recording submission
+What We're Looking For
+A functional React Native app that demonstrates senior-level thinking in Supabase integration, architecture, offline-first data handling, local persistence, state management, performance, testing, and clean TypeScript code.
